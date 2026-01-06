@@ -1,0 +1,25 @@
+services:
+  backend:
+    build: ./backend
+    container_name: test-app-backend
+    networks:
+        - test-app-network
+
+  nginx:
+    image: "nginx:mainline"
+    volumes:
+      - type: bind
+        source: ./nginx/nginx.conf
+        target: /etc/nginx/conf.d/default.conf
+        read_only: true
+    ports:
+      - 80:80
+    depends_on:
+      - backend
+    container_name: nginx-proxy
+    networks:
+        - test-app-network
+
+networks:
+    test-app-network:
+        driver: bridge
